@@ -1,0 +1,73 @@
+# 本文件定义仓库中不需要提交的本地产物与环境文件。
+
+# === Go 构建输出 ===
+# 本地构建输出目录。
+bin/
+# 可执行文件（Windows）。
+*.exe
+*.exe~
+# 动态链接库。
+*.dll
+*.so
+*.dylib
+# Go 测试二进制文件。
+*.test
+
+# === Go 依赖 ===
+# vendor 目录（如果使用 vendoring）。
+vendor/
+
+# === IDE / 编辑器 ===
+# JetBrains IDE。
+.idea/
+# VS Code。
+.vscode/
+# Vim 交换文件。
+*.swp
+*.swo
+*~
+
+# === 本地环境配置 ===
+# 本地环境变量文件。
+.env
+.env.local
+.env.*.local
+# direnv 配置。
+.envrc
+
+# === 应用配置 ===
+# 本地私有配置文件（保留 example 文件）。
+configs/config.yaml
+# 开发环境真实配置目录。
+.configs/
+
+# === K8s 密钥 ===
+# 包含真实数据库密码和 JWT 密钥的 Secret 文件（由 secret.example.yaml 生成）。
+deployments/k8s/secret.yaml
+
+# === 日志 ===
+*.log
+
+# === 测试产物 ===
+# 覆盖率报告。
+coverage.out
+coverage.html
+# pprof profile 文件。
+*.prof
+
+# === 性能测试产物 ===
+# 自动生成的性能测试报告。
+tests/perf_report.md
+# benchmark CPU / 内存 profile 输出目录。
+tests/bench/profiles/
+
+# === 系统文件 ===
+# macOS 生成的系统文件。
+.DS_Store
+# Windows 缩略图缓存。
+Thumbs.db
+
+# === 临时文件 ===
+tmp/
+temp/
+*.tmp

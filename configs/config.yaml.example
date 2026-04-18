@@ -1,0 +1,112 @@
+# 应用基础信息。
+app:
+  # 应用名称，会用于日志和 Redis key 前缀。
+  name: gotribe-api
+  # 运行环境，可选 development / production。
+  env: development
+  # 默认项目 ID。未在请求头中传 X-Project-ID 时会回退到这里。
+  default_project_id: "replace-with-project-id"
+
+# HTTP 服务配置。
+server:
+  # 服务监听端口。
+  port: 8080
+  # 读取请求超时时间，单位秒。
+  read_timeout_seconds: 10
+  # 写响应超时时间，单位秒。
+  write_timeout_seconds: 15
+  # 空闲连接超时时间，单位秒。
+  idle_timeout_seconds: 60
+  # 优雅退出超时时间，单位秒。
+  shutdown_timeout_seconds: 10
+  # 请求头最大字节数（1 MB）。
+  max_header_bytes: 1048576
+  # 请求体最大字节数（10 MB）。
+  max_request_body_bytes: 10485760
+  # 跨域配置。
+  cors:
+    # 允许的源，生产环境应设置为具体域名列表。
+    # 开发环境可设置为 ["*"] 允许所有。
+    allowed_origins:
+      - "*"
+    allowed_headers:
+      - "Authorization"
+      - "Content-Type"
+      - "X-Project-ID"
+      - "X-Request-ID"
+    allowed_methods:
+      - "GET"
+      - "POST"
+      - "PATCH"
+      - "OPTIONS"
+
+# PostgreSQL 连接与连接池配置。
+database:
+  # 数据库类型，当前只支持 postgres。
+  type: postgres
+  # 数据库账号。
+  username: replace-me
+  # 数据库密码。
+  password: replace-me
+  # 数据库名。
+  database: replace-me
+  # 数据库主机地址。
+  host: localhost
+  # 数据库端口。
+  port: 5432
+  # 额外 DSN 参数。
+  query: connect_timeout=10 TimeZone=Asia/Shanghai
+  # 是否打印 SQL 日志。development 下建议开启。
+  log_mode: true
+  # SSL 模式，本地开发通常使用 disable。
+  sslmode: disable
+  # 最大空闲连接数。
+  max_idle_conns: 10
+  # 最大打开连接数。
+  max_open_conns: 30
+  # 空闲连接最大存活时间，单位分钟。
+  conn_max_idle_time_mins: 10
+  # 连接最大存活时间，单位分钟。
+  conn_max_lifetime_mins: 30
+
+# Redis 连接配置。
+redis:
+  # Redis 地址，格式 host:port。
+  addr: 127.0.0.1:6379
+  # Redis 密码，无密码可留空字符串。
+  password: ""
+  # Redis DB 库编号。
+  db: 0
+  # Redis 连接池大小。
+  pool_size: 10
+  # 默认缓存 TTL，单位分钟。
+  default_cache_ttl_mins: 5
+
+# 认证与 JWT 配置。
+auth:
+  # JWT issuer，建议与应用名或业务标识保持一致。
+  issuer: gotribe
+  # JWT 密钥，至少 32 位，不能使用占位值。
+  secret: replace-with-your-own-long-random-secret
+  # Access Token 过期时间，单位分钟。
+  access_token_ttl_minutes: 120
+  # Refresh Token 过期时间，单位小时。
+  refresh_token_ttl_hours: 168
+
+# 限流配置。
+rate_limit:
+  # 是否开启限流。
+  enabled: true
+  # 登录与刷新类接口每分钟限流次数。
+  auth_per_minute: 10
+  # 普通 API 每分钟限流次数。
+  api_per_minute: 120
+  # 用户行为上报接口每分钟限流次数。
+  event_per_minute: 60
+
+# 可观测性配置。
+observability:
+  # 是否暴露 /metrics 指标端点。
+  metrics_enabled: true
+  # 是否启用请求 trace_id/span_id 生成与透传。
+  tracing_enabled: true

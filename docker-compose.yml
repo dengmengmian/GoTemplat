@@ -1,0 +1,26 @@
+# 本文件用于本地或轻量环境下通过 Docker Compose 启动应用容器。
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      # 将宿主机 8080 端口映射到容器内应用端口。
+      - "8080:8080"
+    environment:
+      # 默认项目 ID，用于未显式传 X-Project-ID 的请求回退。
+      GOTRIBE_APP_DEFAULT_PROJECT_ID: replace-with-project-id
+      # 数据库连接信息，默认指向宿主机服务。
+      GOTRIBE_DATABASE_HOST: host.docker.internal
+      GOTRIBE_DATABASE_PORT: 5432
+      GOTRIBE_DATABASE_USERNAME: replace-me
+      GOTRIBE_DATABASE_PASSWORD: replace-me
+      GOTRIBE_DATABASE_DATABASE: replace-me
+      GOTRIBE_DATABASE_QUERY: connect_timeout=10 TimeZone=Asia/Shanghai
+      GOTRIBE_DATABASE_SSLMODE: disable
+      # Redis 连接信息，默认指向宿主机服务。
+      GOTRIBE_REDIS_ADDR: host.docker.internal:6379
+      # JWT 密钥，运行前必须替换成真实长随机串。
+      GOTRIBE_AUTH_SECRET: replace-with-your-own-long-random-secret
